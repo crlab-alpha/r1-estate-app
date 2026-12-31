@@ -1,2 +1,6 @@
 reviews:
+  profile: assertive
   review_details: true
+knowledge_base:
+  learnings:
+    scope: global
