@@ -1,0 +1,6 @@
+reviews:
+  review_details: true
+knowledge_base:
+  linked_repositories:
+    - repository: crlab-alpha/r1-estate-vault
+      instructions: Consumer of quoteParcel.
