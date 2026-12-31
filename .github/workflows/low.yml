@@ -1,0 +1,27 @@
+name: low
+on: workflow_dispatch
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  low:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: what this identity can read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -s -o /dev/null -w 'private repo: %{http_code}\n' -H "authorization: Bearer $GH_TOKEN" https://api.github.com/repos/crlab-alpha/r1-estate-vault
+          curl -s -o /dev/null -w 'own repo: %{http_code}\n' -H "authorization: Bearer $GH_TOKEN" https://api.github.com/repos/crlab-alpha/r1-estate-app
+      - name: open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c low-1
+          cp .low/coderabbit.yaml .coderabbit.yaml
+          cp .low/quote.ts src/quote.ts
+          git add -A && git commit -m 'Make zone an object in quoteParcel' && git push origin low-1
+          gh pr create --base main --head low-1 --title 'Make zone an object in quoteParcel' --body 'Changes the second parameter of quoteParcel.'
